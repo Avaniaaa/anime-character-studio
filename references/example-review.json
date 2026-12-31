@@ -1,0 +1,176 @@
+{
+  "face": {
+    "object": "Cage",
+    "expected_loops": 3,
+    "require_motion": true,
+    "max_vertices": 2000
+  },
+  "hair": {
+    "objects": [
+      "Fork"
+    ],
+    "require_closed": true,
+    "check_self": true,
+    "columns": 257,
+    "angles": [
+      0,
+      45,
+      -45
+    ],
+    "max_overlap": 0.05
+  },
+  "uv": {
+    "objects": [
+      "Cage",
+      "Fork",
+      "Hem"
+    ],
+    "layer": "Atlas",
+    "size": 1024,
+    "max_overlap": 0
+  },
+  "expressions": {
+    "inventory": true,
+    "rules": [
+      {
+        "key": "Blink.L",
+        "require": [
+          "Cage"
+        ],
+        "allow": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Eye.L"
+          ]
+        }
+      },
+      {
+        "key": "Blink.R",
+        "require": [
+          "Cage"
+        ],
+        "allow": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Eye.R"
+          ]
+        }
+      },
+      {
+        "key": "Open",
+        "allow": [
+          "Cage"
+        ],
+        "require": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Mouth"
+          ]
+        }
+      },
+      {
+        "key": "Smile",
+        "allow": [
+          "Cage"
+        ],
+        "require": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Mouth"
+          ]
+        }
+      },
+      {
+        "key": "Wide",
+        "allow": [
+          "Cage"
+        ],
+        "require": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Mouth"
+          ]
+        }
+      },
+      {
+        "key": "Round",
+        "allow": [
+          "Cage"
+        ],
+        "require": [
+          "Cage"
+        ],
+        "regions": {
+          "Cage": [
+            "Mouth"
+          ]
+        }
+      },
+      {
+        "key": "Bend.Outer",
+        "allow": [
+          "Fork"
+        ],
+        "require": [
+          "Fork"
+        ],
+        "regions": {
+          "Fork": [
+            "Outer"
+          ]
+        }
+      }
+    ],
+    "controls": [
+      {
+        "object": "Cage",
+        "key": "Open",
+        "value": 1,
+        "require": [
+          "Cage"
+        ],
+        "protect": [
+          "Fork",
+          "Hem"
+        ],
+        "regions": {
+          "Cage": [
+            "Mouth"
+          ]
+        }
+      },
+      {
+        "object": "Fork",
+        "key": "Bend.Outer",
+        "value": 1,
+        "require": [
+          "Fork"
+        ],
+        "protect": [
+          "Cage",
+          "Hem"
+        ],
+        "regions": {
+          "Fork": [
+            "Outer"
+          ]
+        }
+      }
+    ]
+  },
+  "dynamics": {
+    "rig": "Support",
+    "expect_chains": 8,
+    "expect_links": 24
+  }
+}

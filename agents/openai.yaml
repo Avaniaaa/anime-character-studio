@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime Character Studio"
+  short_description: "在 Blender 制作、局部修改、只读检查或盲评二次元角色"
+  default_prompt: "请用 $anime-character-studio 按我的目标选择制作、局部修改、只读检查或盲审流程，并说明验证结果。"

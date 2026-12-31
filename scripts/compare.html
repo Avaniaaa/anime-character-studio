@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1650px;background:#f6f6fb;color:#252342;font:15px/1.6 system-ui,sans-serif;padding:2vw}
+header,nav,main{display:flex;align-items:center;gap:10px}header,nav{flex-wrap:wrap}header{justify-content:space-between}
+button,select{border:1px solid #d8d8ea;border-radius:7px;background:white;color:#342664;font:inherit;cursor:pointer;padding:5px 13px}
+button:hover{border-color:#7d68be}h1{font-size:20px}input{width:100%;accent-color:#6052a2;margin:12px 0 16px}
+figure{margin:0;min-width:0;flex:1;border:1px solid #dfdfec;border-radius:10px;background:white;overflow:hidden}
+figcaption{padding:5px 14px;color:#5646a3;font-size:18px;font-weight:bold}
+img{display:block;width:100%;max-height:72vh;object-fit:contain;cursor:zoom-in}
+.zoom img{transform:scale(2);transform-origin:var(--x,50%) var(--y,50%);cursor:zoom-out}
+div{overflow:hidden}p{font-size:13px;color:#524e6f}#pos{font-variant-numeric:tabular-nums}
+</style>
+<header><h1>角色盲评</h1><nav><button id="swap">交换左右</button><button id="prev">上一张</button><button id="play">播放</button><button id="next">下一张</button><select aria-label="选择机位" id="view"></select></nav></header>
+<input type="range" id="seek" aria-label="帧序号" min="0" value="0">
+<main><figure><figcaption>A</figcaption><div><img alt="A" id="A"></div></figure><figure><figcaption>B</figcaption><div><img alt="B" id="B"></div></figure></main>
+<p><span id="pos"></span>　点击图片同步放大，移动鼠标查看局部。左右键切换。先记录偏好和具体原因，再查看分组。</p>
+<script>
+const views=/*VIEWS*/[], $=id=>document.getElementById(id), main=document.querySelector('main');
+let i=0,timer,pass={color:'彩色',clay:'灰模',wire:'线框',parts:'分区'};
+for(let [j,[kind,f,a,b]] of views.entries())$('view').add(new Option((pass[kind]||kind)+' · 第 '+f+' 帧 · '+(+a.toFixed(2))+'° / '+b+'°',j))
+$('seek').max=views.length-1
+function draw(n){i=(n+views.length)%views.length;$('view').value=$('seek').value=i;for(let k of ['A','B'])$(k).src=k+i+'.png';$('pos').textContent=(i+1)+' / '+views.length}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{if(timer){pause();return}$('play').textContent='暂停';timer=setInterval(()=>draw(i+1),140)}
+$('view').onchange=e=>{pause();draw(+e.target.value)};$('seek').oninput=$('view').onchange
+$('prev').onclick=()=>{pause();draw(i-1)};$('next').onclick=()=>{pause();draw(i+1)}
+$('swap').onclick=()=>main.append(main.firstElementChild)
+document.onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()}
+for(let k of ['A','B']){
+ $(k).onclick=()=>main.classList.toggle('zoom')
+ $(k).onpointermove=e=>{let r=e.target.parentElement.getBoundingClientRect();main.style.setProperty('--x',100*(e.clientX-r.left)/r.width+'%');main.style.setProperty('--y',100*(e.clientY-r.top)/r.height+'%')}
+}
+draw(0)
+</script></html>
